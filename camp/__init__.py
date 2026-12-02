@@ -1,6 +1,6 @@
 from flask import Flask, jsonify
 from .main import main_bp
-from .auth import auth_bp
+from .auth import auth_bp, authenticate_request
 from .extensions import db, migrate
 from .config import config_options
 from . import models
@@ -8,6 +8,8 @@ from . import models
 def create_app(config_name="development"):
     app = Flask(__name__)
     app.config.from_object(config_options[config_name])
+
+    app.before_request(authenticate_request)
 
     @app.errorhandler(404)
     def handle_not_found(error):

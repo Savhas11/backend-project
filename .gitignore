@@ -1,4 +1,16 @@
+# Environment variables and secrets
 .env
-.venv
-__pycache__/ 
+
+# Virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Local database and instance files
 instance/
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/

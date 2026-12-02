@@ -1,17 +1,12 @@
-from flask import Blueprint, request, jsonify, g, current_app
-from .models import User
-import jwt
+from flask import Blueprint, request, jsonify, g
 from camp.models import User, Trail
 from camp.extensions import db
 import math
-from camp.auth import authenticate_request
 
 main_bp = Blueprint("main", __name__)
 
 
-@main_bp.before_request
-def main_auth_hook():
-    return authenticate_request()
+
 
 
 @main_bp.route("/health")
