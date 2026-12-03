@@ -3,6 +3,7 @@ from camp.models import User, Trail
 from camp.extensions import db
 import math
 
+
 main_bp = Blueprint("main", __name__)
 
 

@@ -62,33 +62,56 @@ You should run this when setting up the project for the first time and whenever 
 
 The migration files are already included in the project, so you don't need to create new ones just to get the database set up.
 
-
 ## Run with Docker Compose
-Create .env (copy from .env.example and fill in):
-SECRET_KEY=...
-JWT_SECRET_KEY=...
+Create .env
+
+Copy .env.example to .env and fill in values:
+
+SECRET_KEY=your-secret-key
+JWT_SECRET_KEY=your-jwt-secret-key
 JWT_LIFETIME_SECONDS=3600
 POSTGRES_USER=hiking_user
-POSTGRES_PASSWORD=...
+POSTGRES_PASSWORD=your-db-password
 POSTGRES_DB=hiking_db
-DATABASE_URL=postgresql+psycopg://hiking_user:...@db:5432/hiking_db
+DATABASE_URL=postgresql+psycopg://hiking_user:your-db-password@db:5432/hiking_db
 
-## Build and start the stack:
+## Build and start the stack
+
+From the project root:
+
 docker compose up --build
-Run database migrations inside the container:
+
+## Run database migrations inside the container
+
+In another terminal:
+
 docker compose exec web flask db upgrade
 
-## Verify the API is up:
-curl -i http://localhost:5001/health
-You should see {"status": "ok"}.
+## Verify the API is up
 
-## Next, test auth and trails
-curl -i -X POST http://127.0.0.1:5001/login \
+curl -i http://localhost:5001/health
+You should see a JSON body like:
+
+{"status": "ok"}
+ ## Test auth and trails
+
+Register a user:
+
+curl -i -X POST http://localhost:5001/register \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "",
-    "password": ""
+    "email": "test@example.com",
+    "password": "password123"
   }'
+Log in to get a token:
 
-  curl -X GET http://localhost:5000/trails \
+curl -i -X POST http://localhost:5001/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "test@example.com",
+    "password": "password123"
+  }'
+List your trails (replace YOUR_TOKEN_HERE with the JWT from the login response):
+
+curl -i -X GET http://localhost:5001/trails \
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
