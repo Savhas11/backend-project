@@ -115,3 +115,74 @@ List your trails (replace YOUR_TOKEN_HERE with the JWT from the login response):
 
 curl -i -X GET http://localhost:5001/trails \
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
+
+
+  ## How to test the deployed API
+
+
+Base URLs:
+
+
+Local (Docker): http://localhost:5001
+Production (Render): https://hiking-trails-api.onrender.com
+
+Use the same paths and payloads for both.
+
+
+Health check
+
+Bash
+curl -i BASE_URL/health
+Expected:
+
+
+200 OK
+Body: {"status": "ok"}
+Register
+
+Bash
+curl -i BASE_URL/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "tester@example.com",
+    "password": "TrailPass2"
+  }'
+Expected:
+
+
+201 CREATED
+JSON with id, email, created_at
+Login
+
+Bash
+curl -i BASE_URL/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "tester@example.com",
+    "password": "TrailPass2"
+  }'
+Expected:
+
+
+200 OK
+JSON with token field (JWT)
+
+Copy the token value.
+
+Create trail (authenticated)
+
+Bash
+curl -i BASE_URL/trails \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -d '{
+    "name": "API Test Trail",
+    "distance_miles": 5.5,
+    "difficulty": "moderate",
+    "description": "Created via curl"
+  }'
+Expected:
+
+
+201 CREATED
+JSON with id, user_id, and the trail fields
